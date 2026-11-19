@@ -1,0 +1,596 @@
+[
+  {
+    "kind": "pipe",
+    "input": {
+      "q": 0,
+      "pipe": {
+        "diameter": 0.05,
+        "length": 80,
+        "roughness": 0.000045,
+        "k": 3.5
+      },
+      "fluid": {
+        "rho": 998.2,
+        "mu": 0.001002
+      }
+    },
+    "expected": {
+      "q": 0,
+      "area": 0.001963495408493621,
+      "velocity": 0,
+      "reynolds": 0,
+      "regime": "Sem escoamento",
+      "friction": 0,
+      "distributed": 0,
+      "local": 0,
+      "total": 0,
+      "pressure": 0,
+      "shear": 0,
+      "warning": ""
+    }
+  },
+  {
+    "kind": "pipe",
+    "input": {
+      "q": 0.000001,
+      "pipe": {
+        "diameter": 0.05,
+        "length": 80,
+        "roughness": 0.000045,
+        "k": 3.5
+      },
+      "fluid": {
+        "rho": 998.2,
+        "mu": 0.001002
+      }
+    },
+    "expected": {
+      "q": 0.000001,
+      "area": 0.001963495408493621,
+      "velocity": 0.0005092958178940651,
+      "reynolds": 25.368217835421948,
+      "regime": "Laminar",
+      "friction": 2.522841786332977,
+      "distributed": 0.00005338257845768201,
+      "local": 4.628684644783624e-8,
+      "total": 0.000053428865304129846,
+      "pressure": 0.5230150572072625,
+      "shear": 0.00008165030552477649,
+      "warning": ""
+    }
+  },
+  {
+    "kind": "pipe",
+    "input": {
+      "q": 0.0001,
+      "pipe": {
+        "diameter": 0.05,
+        "length": 80,
+        "roughness": 0.000045,
+        "k": 3.5
+      },
+      "fluid": {
+        "rho": 998.2,
+        "mu": 0.001002
+      }
+    },
+    "expected": {
+      "q": 0.0001,
+      "area": 0.001963495408493621,
+      "velocity": 0.05092958178940651,
+      "reynolds": 2536.8217835421947,
+      "regime": "Transição",
+      "friction": 0.029634990629528762,
+      "distributed": 0.006270675477723719,
+      "local": 0.00046286846447836236,
+      "total": 0.006733543942202081,
+      "pressure": 65.91464838513461,
+      "shear": 0.009591192171594813,
+      "warning": "Regime de transição: fator de atrito estimado por interpolação linear entre Re = 2.300 e 4.000. Resultado aproximado."
+    }
+  },
+  {
+    "kind": "pipe",
+    "input": {
+      "q": 0.000118,
+      "pipe": {
+        "diameter": 0.05,
+        "length": 80,
+        "roughness": 0.000045,
+        "k": 3.5
+      },
+      "fluid": {
+        "rho": 998.2,
+        "mu": 0.001002
+      }
+    },
+    "expected": {
+      "q": 0.000118,
+      "area": 0.001963495408493621,
+      "velocity": 0.060096906511499674,
+      "reynolds": 2993.449704579789,
+      "regime": "Transição",
+      "friction": 0.03312282823976826,
+      "distributed": 0.00975890203840792,
+      "local": 0.0006444980499396716,
+      "total": 0.010403400088347593,
+      "pressure": 101.83886297013642,
+      "shear": 0.014926542629521583,
+      "warning": "Regime de transição: fator de atrito estimado por interpolação linear entre Re = 2.300 e 4.000. Resultado aproximado."
+    }
+  },
+  {
+    "kind": "pipe",
+    "input": {
+      "q": 0.00015,
+      "pipe": {
+        "diameter": 0.05,
+        "length": 80,
+        "roughness": 0.000045,
+        "k": 3.5
+      },
+      "fluid": {
+        "rho": 998.2,
+        "mu": 0.001002
+      }
+    },
+    "expected": {
+      "q": 0.00015,
+      "area": 0.001963495408493621,
+      "velocity": 0.07639437268410976,
+      "reynolds": 3805.2326753132916,
+      "regime": "Transição",
+      "friction": 0.03932342843574962,
+      "distributed": 0.018721619936311055,
+      "local": 0.0010414540450763151,
+      "total": 0.01976307398138737,
+      "pressure": 193.46069227054522,
+      "shear": 0.028635296980462133,
+      "warning": "Regime de transição: fator de atrito estimado por interpolação linear entre Re = 2.300 e 4.000. Resultado aproximado."
+    }
+  },
+  {
+    "kind": "pipe",
+    "input": {
+      "q": 0.0002,
+      "pipe": {
+        "diameter": 0.05,
+        "length": 80,
+        "roughness": 0.000045,
+        "k": 3.5
+      },
+      "fluid": {
+        "rho": 998.2,
+        "mu": 0.001002
+      }
+    },
+    "expected": {
+      "q": 0.0002,
+      "area": 0.001963495408493621,
+      "velocity": 0.10185916357881301,
+      "reynolds": 5073.643567084389,
+      "regime": "Turbulento",
+      "friction": 0.038236082900168625,
+      "distributed": 0.03236256361996511,
+      "local": 0.0018514738579134494,
+      "total": 0.03421403747787856,
+      "pressure": 334.9211454692994,
+      "shear": 0.04949954242524816,
+      "warning": ""
+    }
+  },
+  {
+    "kind": "pipe",
+    "input": {
+      "q": 0.002,
+      "pipe": {
+        "diameter": 0.05,
+        "length": 80,
+        "roughness": 0.000045,
+        "k": 3.5
+      },
+      "fluid": {
+        "rho": 998.2,
+        "mu": 0.001002
+      }
+    },
+    "expected": {
+      "q": 0.002,
+      "area": 0.001963495408493621,
+      "velocity": 1.0185916357881302,
+      "reynolds": 50736.435670843886,
+      "regime": "Turbulento",
+      "friction": 0.023694378458808372,
+      "distributed": 2.0054638763881725,
+      "local": 0.18514738579134496,
+      "total": 2.1906112621795173,
+      "pressure": 21443.88932997111,
+      "shear": 3.0674190523749973,
+      "warning": ""
+    }
+  },
+  {
+    "kind": "pipe",
+    "input": {
+      "q": 0.01,
+      "pipe": {
+        "diameter": 0.05,
+        "length": 80,
+        "roughness": 0.000045,
+        "k": 3.5
+      },
+      "fluid": {
+        "rho": 998.2,
+        "mu": 0.001002
+      }
+    },
+    "expected": {
+      "q": 0.01,
+      "area": 0.001963495408493621,
+      "velocity": 5.09295817894065,
+      "reynolds": 253682.17835421942,
+      "regime": "Turbulento",
+      "friction": 0.02034988693496308,
+      "distributed": 43.05975276751838,
+      "local": 4.628684644783623,
+      "total": 47.68843741230201,
+      "pressure": 466822.0198828027,
+      "shear": 65.8612242208632,
+      "warning": ""
+    }
+  },
+  {
+    "kind": "pump",
+    "input": {
+      "pump": {
+        "a": 40,
+        "b": 200000
+      },
+      "pipe": {
+        "diameter": 0.05,
+        "length": 80,
+        "roughness": 0.000045,
+        "k": 3.5
+      },
+      "staticHead": 0,
+      "eta": 0.75,
+      "fluid": {
+        "rho": 998.2,
+        "mu": 0.001002
+      }
+    },
+    "expected": {
+      "q": 0.007648430167575594,
+      "h": 28.30030319434391,
+      "hydraulic": 2118.8569402589947,
+      "shaft": 2825.142587011993,
+      "residual": 3.026201511602267e-11,
+      "warning": ""
+    }
+  },
+  {
+    "kind": "pump",
+    "input": {
+      "pump": {
+        "a": 40,
+        "b": 200000
+      },
+      "pipe": {
+        "diameter": 0.05,
+        "length": 80,
+        "roughness": 0.000045,
+        "k": 3.5
+      },
+      "staticHead": 15,
+      "eta": 0.75,
+      "fluid": {
+        "rho": 998.2,
+        "mu": 0.001002
+      }
+    },
+    "expected": {
+      "q": 0.006013554125382577,
+      "h": 32.76743335621884,
+      "hydraulic": 1928.9096693069685,
+      "shaft": 2571.879559075958,
+      "residual": -1.9966250874858815e-11,
+      "warning": ""
+    }
+  },
+  {
+    "kind": "pump",
+    "input": {
+      "pump": {
+        "a": 40,
+        "b": 200000
+      },
+      "pipe": {
+        "diameter": 0.05,
+        "length": 80,
+        "roughness": 0.000045,
+        "k": 3.5
+      },
+      "staticHead": 39,
+      "eta": 0.75,
+      "fluid": {
+        "rho": 998.2,
+        "mu": 0.001002
+      }
+    },
+    "expected": {
+      "q": 0.0011207812297605246,
+      "h": 39.7487698870033,
+      "hydraulic": 436.09668272514216,
+      "shaft": 581.4622436335229,
+      "residual": -3.645084234449314e-12,
+      "warning": ""
+    }
+  },
+  {
+    "kind": "series",
+    "input": {
+      "q": 0,
+      "pipes": [
+        {
+          "diameter": 0.05,
+          "length": 80,
+          "roughness": 0.000045,
+          "k": 3.5
+        },
+        {
+          "diameter": 0.04,
+          "length": 90,
+          "roughness": 0.000045,
+          "k": 3.5
+        }
+      ],
+      "fluid": {
+        "rho": 998.2,
+        "mu": 0.001002
+      }
+    },
+    "expected": {
+      "branches": [
+        {
+          "q": 0,
+          "area": 0.001963495408493621,
+          "velocity": 0,
+          "reynolds": 0,
+          "regime": "Sem escoamento",
+          "friction": 0,
+          "distributed": 0,
+          "local": 0,
+          "total": 0,
+          "pressure": 0,
+          "shear": 0,
+          "warning": ""
+        },
+        {
+          "q": 0,
+          "area": 0.0012566370614359172,
+          "velocity": 0,
+          "reynolds": 0,
+          "regime": "Sem escoamento",
+          "friction": 0,
+          "distributed": 0,
+          "local": 0,
+          "total": 0,
+          "pressure": 0,
+          "shear": 0,
+          "warning": ""
+        }
+      ],
+      "total": 0
+    }
+  },
+  {
+    "kind": "series",
+    "input": {
+      "q": 0.00001,
+      "pipes": [
+        {
+          "diameter": 0.05,
+          "length": 80,
+          "roughness": 0.000045,
+          "k": 3.5
+        },
+        {
+          "diameter": 0.04,
+          "length": 90,
+          "roughness": 0.000045,
+          "k": 3.5
+        }
+      ],
+      "fluid": {
+        "rho": 998.2,
+        "mu": 0.001002
+      }
+    },
+    "expected": {
+      "branches": [
+        {
+          "q": 0.00001,
+          "area": 0.001963495408493621,
+          "velocity": 0.005092958178940651,
+          "reynolds": 253.68217835421947,
+          "regime": "Laminar",
+          "friction": 0.2522841786332977,
+          "distributed": 0.0005338257845768201,
+          "local": 0.000004628684644783625,
+          "total": 0.0005384544692216037,
+          "pressure": 5.270929738454974,
+          "shear": 0.0008165030552477651,
+          "warning": ""
+        },
+        {
+          "q": 0.00001,
+          "area": 0.0012566370614359172,
+          "velocity": 0.007957747154594769,
+          "reynolds": 317.1027229427744,
+          "regime": "Laminar",
+          "friction": 0.20182734290663815,
+          "distributed": 0.001466196307736628,
+          "local": 0.000011300499621053775,
+          "total": 0.0014774968073576818,
+          "pressure": 14.463213336555638,
+          "shear": 0.0015947325297807917,
+          "warning": ""
+        }
+      ],
+      "total": 0.0020159512765792857
+    }
+  },
+  {
+    "kind": "series",
+    "input": {
+      "q": 0.002,
+      "pipes": [
+        {
+          "diameter": 0.05,
+          "length": 80,
+          "roughness": 0.000045,
+          "k": 3.5
+        },
+        {
+          "diameter": 0.04,
+          "length": 90,
+          "roughness": 0.000045,
+          "k": 3.5
+        }
+      ],
+      "fluid": {
+        "rho": 998.2,
+        "mu": 0.001002
+      }
+    },
+    "expected": {
+      "branches": [
+        {
+          "q": 0.002,
+          "area": 0.001963495408493621,
+          "velocity": 1.0185916357881302,
+          "reynolds": 50736.435670843886,
+          "regime": "Turbulento",
+          "friction": 0.023694378458808372,
+          "distributed": 2.0054638763881725,
+          "local": 0.18514738579134496,
+          "total": 2.1906112621795173,
+          "pressure": 21443.88932997111,
+          "shear": 3.0674190523749973,
+          "warning": ""
+        },
+        {
+          "q": 0.002,
+          "area": 0.0012566370614359172,
+          "velocity": 1.5915494309189535,
+          "reynolds": 63420.54458855487,
+          "regime": "Turbulento",
+          "friction": 0.02365764891013068,
+          "distributed": 6.8745407797016975,
+          "local": 0.4520199848421509,
+          "total": 7.326560764543848,
+          "pressure": 71719.68889079503,
+          "shear": 7.47720734996162,
+          "warning": ""
+        }
+      ],
+      "total": 9.517172026723365
+    }
+  },
+  {
+    "kind": "parallel",
+    "input": {
+      "q": 0,
+      "pipes": [
+        {
+          "diameter": 0.05,
+          "length": 80,
+          "roughness": 0.000045,
+          "k": 3.5
+        },
+        {
+          "diameter": 0.04,
+          "length": 90,
+          "roughness": 0.000045,
+          "k": 3.5
+        }
+      ],
+      "fluid": {
+        "rho": 998.2,
+        "mu": 0.001002
+      }
+    },
+    "expected": {
+      "head": 0,
+      "flows": [
+        0,
+        0
+      ],
+      "residual": 0
+    }
+  },
+  {
+    "kind": "parallel",
+    "input": {
+      "q": 0.00001,
+      "pipes": [
+        {
+          "diameter": 0.05,
+          "length": 80,
+          "roughness": 0.000045,
+          "k": 3.5
+        },
+        {
+          "diameter": 0.04,
+          "length": 90,
+          "roughness": 0.000045,
+          "k": 3.5
+        }
+      ],
+      "fluid": {
+        "rho": 998.2,
+        "mu": 0.001002
+      }
+    },
+    "expected": {
+      "head": 0.00039337808163499266,
+      "flows": [
+        0.000007322542481124401,
+        0.000002677458478137851
+      ],
+      "residual": 9.592622513378626e-13
+    }
+  },
+  {
+    "kind": "parallel",
+    "input": {
+      "q": 0.002,
+      "pipes": [
+        {
+          "diameter": 0.05,
+          "length": 80,
+          "roughness": 0.000045,
+          "k": 3.5
+        },
+        {
+          "diameter": 0.04,
+          "length": 90,
+          "roughness": 0.000045,
+          "k": 3.5
+        }
+      ],
+      "fluid": {
+        "rho": 998.2,
+        "mu": 0.001002
+      }
+    },
+    "expected": {
+      "head": 1.0029995102334532,
+      "flows": [
+        0.0013135910208111451,
+        0.0006864089799310021
+      ],
+      "residual": 7.421472290880526e-13
+    }
+  }
+]

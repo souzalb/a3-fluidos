@@ -1,0 +1,14 @@
+node_modules/
+dist/
+*.tsbuildinfo
+.env*
+*.tar.gz
+.venv/
+__pycache__/
+.pytest_cache/
+*.egg-info/
+.coverage
+!.env.example
+
+.local-artifacts/
+.openai/
