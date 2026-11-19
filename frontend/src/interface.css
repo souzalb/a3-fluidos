@@ -1,0 +1,66 @@
+/* Visual refinements; geometry and touch behavior remain in mobile.css. */
+:root { --ink: #243b40; --muted: #586e73; --line: #dce5e5; --teal: #087c70; background: #f4f7f7; font-size: 16px; }
+.sidebar { background: #fbfdfc; }
+.brand small { font-size: 12px; letter-spacing: 0; font-weight: 400; color: var(--muted); }
+.workspace-label { font-size: 12px; letter-spacing: 0; font-weight: 500; color: var(--muted); margin-top: 40px; }
+nav button { font-size: 14px; padding: 13px 12px; color: var(--muted); border-radius: 6px; min-height: 46px; }
+nav button.active { color: #086d63; background: #e6f2ee; box-shadow: inset 3px 0 #168879; }
+.sidebar-footer { color: var(--muted); font-size: 13px; border-top: 1px solid var(--line); padding: 20px 10px 0; }
+.sidebar-footer small { font-size: 12px; color: var(--muted); line-height: 1.5; }
+.topbar { height: 62px; background: #fff; font-size: 13px; color: var(--muted); }
+.academic { font-size: 12px; letter-spacing: 0; background: none; border: 0; font-weight: 400; padding: 0; }
+main { padding-top: 28px; }
+.page-head { margin-bottom: 26px; }
+.page-head h1 { font-size: clamp(25px, 2.3vw, 32px); font-weight: 700; letter-spacing: -.9px; line-height: 1.25; }
+.btn, .toolbar button { font-size: 13px; border-radius: 6px; min-height: 40px; }
+.secondary { color: var(--muted); background: transparent; }
+.toolbar { margin-bottom: 18px; }
+.live { font-size: 12px; color: var(--muted); }
+.toolbar button { padding: 9px 13px; }
+.toolbar button:last-child { background: var(--teal); color: #fff; border-color: var(--teal); }
+.toolbar button:last-child:hover:not(:disabled) { background: #06675e; }
+.panel, .metric { border-color: var(--line); border-radius: 8px; box-shadow: none; }
+.panel-heading h2, .inputs h2 { font-size: 16px; font-weight: 650; }
+.inputs .panel-heading { margin-bottom: 20px; }
+.section-label { color: var(--muted); font-size: 12px; letter-spacing: .5px; padding-top: 18px; margin-top: 20px; }
+.field > span { font-size: 14px; color: #435c63; line-height: 1.45; margin-bottom: 7px; }
+.field > span small { font-size: 12px; color: var(--muted); }
+.field input, .field select { height: 44px; font-size: 14px; background: #fff; border-color: #ccd9d9; border-radius: 5px; }
+.field select { padding-right: 28px; appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23586e73' stroke-width='1.5'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E"); background-position: right 9px center; background-repeat: no-repeat; }
+.input-note { font-size: 12px; color: var(--muted); line-height: 1.65; }
+.metric { padding: 20px 18px; }
+.metric > span { font-size: 13px; color: var(--muted); }
+.metric strong { font-weight: 650; font-size: 28px; font-variant-numeric: tabular-nums; }
+.metric strong small { font-size: 12px; color: var(--muted); }
+.metric.accent { background: #edf6f2; border-color: #c8e0d6; }
+.metric.accent strong { color: #087466; }
+.metric.accent > span { color: #3d6c60; }
+.detail-grid span, .detail-grid strong { font-size: 13px; }
+.panel-heading p, .subtle, .chart-foot, .chart-foot small { font-size: 12px; color: var(--muted); }
+.pill { font-size: 12px; border-radius: 5px; }
+.chart { font-size: 12px; }
+.recharts-cartesian-axis-tick-value { fill: #5e747a; }
+.recharts-text.recharts-label { font-size: 12px; fill: #5e747a; }
+.formula-strip { font-size: 13px; color: #426368; background: #f4f7f7; }
+td, th { font-size: 14px; } th { color: var(--muted); }
+.calc-list button { font-size: 14px; min-height: 48px; line-height: 1.4; color: var(--muted); }
+.calc-list .selected { color: #086d63; background: #e6f2ee; font-weight: 600; }
+.calculator > p, .case p, .case-note p { font-size: 14px; color: var(--muted); }
+.case h2 { margin-top: 22px; font-size: 20px; }
+.case:hover { transform: none; background: #fbfdfc; }
+.case-link, .case-note a { font-size: 14px; }
+footer { font-size: 12px; color: var(--muted); }
+@media (min-width: 981px) { .sim-grid { grid-template-columns: 320px minmax(0, 1fr); } }
+@media (min-width: 1500px) { .sim-grid { grid-template-columns: 350px minmax(0, 1fr); } }
+@media (min-width: 641px) and (max-width: 980px) { nav button { font-size: 13px; padding-left: 8px; padding-right: 8px; } .brand small { font-size: 10px; } }
+@media (max-width: 640px) {
+  .topbar { height: 60px; } .topbar > span:first-of-type { font-size: 13px; }
+  main { padding-top: 22px; } .page-head { align-items: center; margin-bottom: 22px; }
+  .page-head h1 { font-size: 26px; } .page-head .btn { font-size: 0; }
+  .btn, .toolbar button { min-height: 44px; }
+  .field input, .field select { height: 48px; font-size: 16px; }
+  .metric { padding: 16px; } .metric strong { font-size: 26px; }
+  .metric > span { font-size: 13px; } .chart { font-size: 11px; }
+  .recharts-text.recharts-label { font-size: 11px; }
+}
+@media (max-width: 380px) { .metric strong { font-size: 24px; } .page-head h1 { font-size: 24px; } }
