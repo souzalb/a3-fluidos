@@ -31,8 +31,11 @@ import { useCalculation } from "./lib/useCalculation";
 import { water } from "./lib/calculations";
 import type { Pipe, PipeResult, PumpResult, NetworkResult } from "./lib/calculations";
 import { calculators } from "./calculators";
+// @ts-ignore CSS is loaded by the bundler; TypeScript has no declaration for it.
 import "./styles.css";
+// @ts-ignore CSS is loaded by the bundler; TypeScript has no declaration for it.
 import "./mobile.css";
+// @ts-ignore CSS is loaded by the bundler; TypeScript has no declaration for it.
 import "./interface.css";
 
 const fmt = (n: number, digits = 3) =>
