@@ -1,12 +1,16 @@
 {
   "name": "a3-fluidos",
-  "version": "2.0.0",
+  "version": "3.0.0",
   "private": true,
   "type": "module",
   "scripts": {
     "dev": "npm --prefix frontend run dev",
     "build": "npm --prefix frontend run build",
-    "test": "node scripts/test-python.mjs",
-    "install:frontend": "npm --prefix frontend ci"
+    "test": "node --test tests/*.test.mjs",
+    "install:frontend": "npm --prefix frontend ci",
+    "start": "node server/static.mjs"
+  },
+  "engines": {
+    "node": ">=22.18.0"
   }
 }

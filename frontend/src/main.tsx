@@ -27,8 +27,9 @@ import {
   AreaChart,
   Area,
 } from "recharts";
-import { useCalculation, water } from "./lib/api";
-import type { Pipe, PipeResult, PumpResult, NetworkResult } from "./lib/api";
+import { useCalculation } from "./lib/useCalculation";
+import { water } from "./lib/calculations";
+import type { Pipe, PipeResult, PumpResult, NetworkResult } from "./lib/calculations";
 import { calculators } from "./calculators";
 import "./styles.css";
 import "./mobile.css";
@@ -226,12 +227,12 @@ function App() {
     setNotice("");
   };
   const fluid = { rho: s.rho, mu: s.mu };
-  const pipe = useCalculation<PipeResult>(
+  const pipe = useCalculation(
     "pipes",
     { q: s.q, pipe: s.pipe, fluid },
     tab === "pipes",
   );
-  const pump = useCalculation<PumpResult>(
+  const pump = useCalculation(
     "pumps",
     {
       pipe: s.pipe,
@@ -245,7 +246,7 @@ function App() {
     },
     tab === "pumps",
   );
-  const net = useCalculation<NetworkResult>(
+  const net = useCalculation(
     "networks",
     { q: s.q, pipes: s.pipes, fluid, mode: s.mode },
     tab === "networks",
@@ -412,11 +413,7 @@ function App() {
               Calculando resultados…
             </div>
           )}
-          {["pipes", "pumps", "networks"].includes(tab) && active.error && (
-            <button className="btn secondary" onClick={active.retry}>
-              Tentar novamente
-            </button>
-          )}
+
           {(tab === "pipes" || tab === "pumps") && (
             <div className="sim-grid">
               <section className="panel inputs">
@@ -1099,7 +1096,7 @@ function Calculators() {
   const [index, setIndex] = useState(0),
     [values, setValues] = useState(calculators[0].fields.map((f) => f[2]));
   const c = calculators[index];
-  const r = useCalculation<Record<string, number>>("calculators", {
+  const r = useCalculation("calculators", {
     index,
     values,
   });
@@ -1145,9 +1142,7 @@ function Calculators() {
         {r.error && (
           <>
             <ErrorBox message={r.error} />
-            <button className="btn secondary" onClick={r.retry}>
-              Tentar novamente
-            </button>
+
           </>
         )}{" "}
         {r.result && (

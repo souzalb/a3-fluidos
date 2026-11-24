@@ -1,10 +1,7 @@
 .git
 .openai
-.venv
 node_modules
 dist
-__pycache__
-.pytest_cache
 tests
 *.tsbuildinfo
 .env*
