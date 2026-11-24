@@ -38,12 +38,14 @@ Os campos exibem mm, L/s e porcentagem quando indicado; a biblioteca usa m, m³/
 - `tests/hydraulics.test.mjs`: testes analíticos, resíduos e conservação.
 - `frontend/src/calculators.ts`: definição dos formulários complementares.
 - `frontend/src/main.tsx`: simuladores, gráficos e interface.
-- `frontend/src/styles.css`: layout responsivo.
-- `frontend/src/mobile.css`: ajustes para toque, navegação móvel, tabelas e telas estreitas.
+- `frontend/src/design-system/`: tokens, temas, workspace, diagramas e equações.
+- [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md): decisões, catálogo e limites de validação.
 
 ### Verificação responsiva
 
-As cinco telas foram verificadas no navegador em larguras de 320, 390, 430 e 768 px, sem transbordamento horizontal da página. Em celular, os campos usam fonte de 16 px e altura de 48 px; ações principais têm área de toque de pelo menos 44 px. A tabela de redes tem rolagem horizontal própria. O menu pode ser fechado pelo botão, ao selecionar uma tela, tocando fora ou pressionando Escape. Essa validação usa viewport de navegador; não substitui testes em aparelhos físicos iOS/Android.
+Para o redesign atual, consulte a seção de validação em DESIGN_SYSTEM.md.
+
+Na versão anterior ao redesign Engineering Precision, as cinco telas foram verificadas no navegador em larguras de 320, 390, 430 e 768 px, sem transbordamento horizontal da página. Em celular, os campos usam fonte de 16 px e altura de 48 px; ações principais têm área de toque de pelo menos 44 px. A tabela de redes tem rolagem horizontal própria. O menu pode ser fechado pelo botão, ao selecionar uma tela, tocando fora ou pressionando Escape. Essa validação usa viewport de navegador; não substitui testes em aparelhos físicos iOS/Android.
 
 Exemplo de uso independente:
 

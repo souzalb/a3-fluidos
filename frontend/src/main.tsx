@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react";
 import { createRoot } from "react-dom/client";
 import {
   Droplets,
+  Sun, Moon, PanelLeftClose, Palette,
   Waves,
   Network,
   Gauge,
@@ -31,12 +32,9 @@ import { useCalculation } from "./lib/useCalculation";
 import { water } from "./lib/calculations";
 import type { Pipe, PipeResult, PumpResult, NetworkResult } from "./lib/calculations";
 import { calculators } from "./calculators";
-// @ts-ignore CSS is loaded by the bundler; TypeScript has no declaration for it.
-import "./styles.css";
-// @ts-ignore CSS is loaded by the bundler; TypeScript has no declaration for it.
-import "./mobile.css";
-// @ts-ignore CSS is loaded by the bundler; TypeScript has no declaration for it.
-import "./interface.css";
+import "./design-system/workspace.css";
+import { FormulaBlock, equations } from "./design-system/FormulaBlock";
+import { TechnicalDiagram, DesignCatalog } from "./design-system/components";
 
 const fmt = (n: number, digits = 3) =>
   new Intl.NumberFormat("pt-BR", { maximumFractionDigits: digits }).format(n);
@@ -116,6 +114,7 @@ function Field({
       </span>
       <div>
         <input
+          aria-invalid={!Number.isFinite(value) || (min !== undefined && value < min)}
           type="number"
           inputMode="decimal"
           step="any"
@@ -213,6 +212,10 @@ function PipeFields({
   );
 }
 function App() {
+  const [theme,setTheme] = useState(() => { try { return localStorage.getItem('a3-theme') || 'light'; } catch { return 'light'; } });
+  const [compact,setCompact] = useState(false);
+  const [view,setView] = useState('parameters');
+  useEffect(() => { document.documentElement.dataset.theme=theme; try { localStorage.setItem('a3-theme',theme); } catch {} },[theme]);
   const [s, setS] = useState<State>(initial),
     [tab, setTab] = useState("pipes"),
     [notice, setNotice] = useState(""),
@@ -268,6 +271,7 @@ function App() {
     networks: "Redes de distribuição",
     equations: "Calculadoras de engenharia",
     cases: "Estudos de caso",
+    design: "Design System",
   };
   function save() {
     try {
@@ -304,7 +308,8 @@ function App() {
   }
   const r = pipe.result;
   return (
-    <div className="app">
+    <div className={compact ? "app compact" : "app"}>
+      <a className="skip-link" href="#workspace">Ir para o conteúdo</a>
       {menu && (
         <button
           className="menu-backdrop"
@@ -333,6 +338,8 @@ function App() {
         <nav>
           {items.map((i) => (
             <button
+              title={i.label}
+              aria-label={i.label}
               key={i.id}
               className={tab === i.id ? "active" : ""}
               aria-current={tab === i.id ? "page" : undefined}
@@ -346,6 +353,7 @@ function App() {
               {i.label}
             </button>
           ))}
+          {import.meta.env.DEV && <button title="Design System" aria-label="Design System" onClick={()=>{setTab('design');setMenu(false)}}><Palette size={19}/><span>Design System</span></button>}
         </nav>
         <div className="sidebar-footer">
           Projeto A3
@@ -364,9 +372,11 @@ function App() {
             <Menu />
           </button>
           <span className="topbar-label">Laboratório de hidráulica</span>
-          <span className="academic">Projeto acadêmico</span>
+          <span className="academic">Unidades SI</span>
+          <button className="collapse-button" aria-label={compact?'Expandir navegação':'Recolher navegação'} onClick={()=>setCompact(!compact)}><PanelLeftClose size={18}/></button>
+          <button className="theme-button" aria-label={theme==='light'?'Ativar tema escuro':'Ativar tema claro'} onClick={()=>setTheme(theme==='light'?'dark':'light')}>{theme==='light'?<Moon size={18}/>:<Sun size={18}/>}<span>{theme==='light'?'Escuro':'Claro'}</span></button>
         </header>
-        <main>
+        <main id="workspace" data-view={view}>
           <div className="page-head">
             <div>
               <h1>{titles[tab]}</h1>
@@ -417,6 +427,8 @@ function App() {
             </div>
           )}
 
+          {tab === 'design' && import.meta.env.DEV && <DesignCatalog/>}
+          {(tab === 'pipes' || tab === 'pumps') && <div className="workspace-switch" aria-label="Área de trabalho"><button aria-pressed={view==='parameters'} onClick={()=>setView('parameters')}>Parâmetros</button><button aria-pressed={view==='results'} onClick={()=>setView('results')}>Modelo e resultados</button></div>}
           {(tab === "pipes" || tab === "pumps") && (
             <div className="sim-grid">
               <section className="panel inputs">
@@ -555,25 +567,7 @@ function App() {
                             </div>
                             <span className="pill">{r.regime}</span>
                           </div>
-                          <div className="pipe-illustration">
-                            <div className="pipe-node">
-                              ENTRADA<strong>Q = {fmt(s.q * 1000)} L/s</strong>
-                            </div>
-                            <div className="pipe-drawing">
-                              <span />
-                              <span />
-                              <span />
-                              <span />
-                              <span />
-                              <div className="pipe-label">
-                                L = {fmt(s.pipe.length)} m · D ={" "}
-                                {fmt(s.pipe.diameter * 1000)} mm
-                              </div>
-                            </div>
-                            <div className="pipe-node right">
-                              SAÍDA<strong>−{fmt(r.total)} m</strong>
-                            </div>
-                          </div>
+                          <TechnicalDiagram length={s.pipe.length} diameter={s.pipe.diameter*1000} q={s.q*1000} loss={Number(r.total.toFixed(3))}/>
                           <div className="chart">
                             <ResponsiveContainer width="100%" height="100%">
                               <AreaChart
@@ -585,26 +579,7 @@ function App() {
                                   bottom: 20,
                                 }}
                               >
-                                <defs>
-                                  <linearGradient
-                                    id="fill"
-                                    x1="0"
-                                    y1="0"
-                                    x2="0"
-                                    y2="1"
-                                  >
-                                    <stop
-                                      offset="0%"
-                                      stopColor="#10a49a"
-                                      stopOpacity={0.23}
-                                    />
-                                    <stop
-                                      offset="100%"
-                                      stopColor="#10a49a"
-                                      stopOpacity={0.01}
-                                    />
-                                  </linearGradient>
-                                </defs>
+
                                 <CartesianGrid
                                   strokeDasharray="3 5"
                                   vertical={false}
@@ -641,9 +616,9 @@ function App() {
                                 <Area
                                   type="linear"
                                   dataKey="h"
-                                  stroke="#0a9d92"
+                                  stroke="var(--chart-b)"
                                   strokeWidth={3}
-                                  fill="url(#fill)"
+                                  fill="var(--chart-fill)"
                                   isAnimationActive={false}
                                 />
                               </AreaChart>
@@ -707,7 +682,7 @@ function App() {
                                   <Line
                                     dataKey="u"
                                     name="Velocidade (m/s)"
-                                    stroke="#0a9d92"
+                                    stroke="var(--chart-b)"
                                     dot={false}
                                   />
                                 </LineChart>
@@ -1020,19 +995,20 @@ function PumpResults({ result: r }: { result: PumpResult }) {
                 formatter={(v) => `${fmt(Number(v))} m`}
               />
               <Line
-                type="monotone"
+                type="linear"
                 dataKey="bomba"
                 name="Bomba"
-                stroke="#487cf4"
+                stroke="var(--chart-a)"
                 strokeWidth={3}
                 dot={false}
                 isAnimationActive={false}
               />
               <Line
-                type="monotone"
+                type="linear"
                 dataKey="sistema"
                 name="Sistema"
-                stroke="#0a9d92"
+                strokeDasharray="6 4"
+                stroke="var(--chart-b)"
                 strokeWidth={3}
                 dot={false}
                 isAnimationActive={false}
@@ -1041,8 +1017,8 @@ function PumpResults({ result: r }: { result: PumpResult }) {
                 x={r.q * 3600}
                 y={r.h}
                 r={7}
-                fill="#133f44"
-                stroke="white"
+                fill="var(--foreground)"
+                stroke="var(--surface)"
                 strokeWidth={3}
               />
             </LineChart>
@@ -1050,7 +1026,7 @@ function PumpResults({ result: r }: { result: PumpResult }) {
         </div>
         <div className="chart-foot">
           <span>
-            <i style={{ background: "#487cf4" }} /> Bomba
+            <i style={{ background: "var(--chart-a)" }} /> Bomba
           </span>
           <span>
             <i /> Sistema
@@ -1123,7 +1099,7 @@ function Calculators() {
         <div className="panel-heading">
           <h2>{c.title}</h2>
         </div>
-        <div className="formula-strip">{c.formula}</div>
+        <FormulaBlock tex={equations[index]}/>
         <p>{c.note}</p>
         <div className="calculator-fields">
           {c.fields.map((f, i) => (
