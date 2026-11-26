@@ -130,16 +130,6 @@ nav button.active,
   color: var(--primary);
   box-shadow: inset 2px 0 var(--primary);
 }
-.sidebar-footer {
-  margin-top: auto;
-  padding: 24px 12px 0;
-  color: var(--secondary);
-  font-size: 12px;
-}
-.sidebar-footer small {
-  display: block;
-  margin-top: 4px;
-}
 .main {
   margin-left: var(--sidebar-width);
   min-width: 0;
@@ -687,8 +677,7 @@ tbody tr:hover {
 }
 .compact .brand > span:last-child,
 .compact nav button > span,
-.compact .workspace-label,
-.compact .sidebar-footer {
+.compact .workspace-label {
   display: none;
 }
 .compact nav {
@@ -696,7 +685,11 @@ tbody tr:hover {
 }
 .compact nav button {
   justify-content: center;
+  gap: 0;
   padding: 12px;
+}
+.sidebar nav button > svg {
+  flex-shrink: 0;
 }
 .compact .brand {
   padding: 0;
@@ -919,12 +912,12 @@ tbody tr:hover {
   }
   .compact .brand > span:last-child,
   .compact nav button > span,
-  .compact .workspace-label,
-  .compact .sidebar-footer {
+  .compact .workspace-label {
     display: initial;
   }
   .compact nav button {
     justify-content: start;
+    gap: 12px;
   }
   .compact .brand {
     justify-content: start;
@@ -1675,4 +1668,86 @@ footer {
 }
 .case:first-child .case-link {
   margin-top: 32px;
+}
+
+/* Native selects keep keyboard/touch behavior; supported browsers also style the popup. */
+.field .reference-select {
+  cursor: pointer;
+  font-weight: 500;
+  text-overflow: ellipsis;
+}
+.field .reference-select[data-selected="true"] {
+  color: var(--primary);
+  background-color: var(--selected);
+  border-color: var(--primary);
+}
+.reference-select option {
+  background: var(--surface);
+  color: var(--foreground);
+  font-weight: 400;
+}
+.reference-select option:checked {
+  background: var(--selected);
+  color: var(--primary);
+  font-weight: 600;
+}
+@supports (appearance: base-select) {
+  .field .reference-select,
+  .reference-select::picker(select) {
+    appearance: base-select;
+  }
+  .field .reference-select {
+    background-image: none;
+    padding: 10px 12px;
+    gap: 12px;
+    align-items: center;
+    height: auto;
+    min-height: var(--control-height);
+    white-space: normal;
+  }
+  .reference-select::picker(select) {
+    background: var(--surface);
+    color: var(--foreground);
+    border: 1px solid var(--border-strong);
+    border-radius: 12px;
+    padding: 6px;
+    margin-block: 6px;
+    box-shadow: var(--shadow-floating);
+    max-height: min(320px, 60vh);
+    max-width: calc(100vw - 32px);
+    overflow: auto;
+  }
+  .reference-select::picker-icon {
+    color: var(--primary);
+    flex-shrink: 0;
+  }
+  .reference-select option {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 44px;
+    padding: 12px;
+    border-radius: 6px;
+    white-space: normal;
+    cursor: pointer;
+  }
+  .reference-select option:hover,
+  .reference-select option:focus-visible {
+    background: var(--hover);
+    outline: 2px solid var(--primary);
+    outline-offset: -2px;
+  }
+  .reference-select option:checked {
+    background: var(--selected);
+    color: var(--primary);
+  }
+  .reference-select option:disabled {
+    color: var(--muted);
+    cursor: default;
+  }
+  .reference-select option::checkmark {
+    color: var(--primary);
+    order: 1;
+    margin-left: auto;
+  }
 }

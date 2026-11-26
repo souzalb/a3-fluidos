@@ -19,7 +19,7 @@ A auditoria identificou hierarquia uniforme, parâmetros dominando a composiçã
 | `frontend/src/design-system/FormulaBlock.tsx` | KaTeX com HTML/MathML e `trust: false` |
 | `frontend/src/main.tsx` | Composição, campos, métricas, erros e gráficos existentes |
 
-O catálogo fica em **Design System** na navegação de `npm run dev`; sua entrada é restrita a `import.meta.env.DEV`. Demonstra superfícies, tipografia, campos, botões, estados, tabela e diagrama. Inclui componentes usados pelo produto, não uma biblioteca universal.
+O componente de catálogo permanece em `components.tsx` como referência de desenvolvimento, sem entrada no menu da aplicação. Demonstra superfícies, tipografia, campos, botões, estados, tabela e diagrama. Inclui componentes usados pelo produto, não uma biblioteca universal.
 
 ## Tokens
 
@@ -62,6 +62,8 @@ Fontes de interface via Google Fonts, com fallback local. KaTeX e suas fontes s�
 **Diagrama:** SVG esquemático com vazão, comprimento, diâmetro, cotas e perda atuais. Zoom de 100% a 200%, retorno a 100% e rolagem por teclado. Identificado como sem escala; não representa CFD. Estudos usam esquemas próprios de tubo, bomba/reservatórios e ramais.
 
 **Gráficos:** dados reais do motor, unidades e eixos legíveis, grid discreto e tooltip. Bomba contínua lima e sistema tracejado azul, com legendas correspondentes. Interpolação linear e ponto de operação real. Cor não é o único recurso que diferencia as curvas.
+
+**Selects:** fluido e material mostram a referência correspondente às propriedades atuais, inclusive ao carregar um cenário. Alterações manuais fora das referências exibem “Personalizado”. A associação de bombas também recebe destaque de seleção. Campos selecionados usam borda/texto de destaque e fundo sutil; listas usam espaçamento maior, foco e marca de confirmação. O controle continua nativo: a personalização da lista usa `appearance: base-select` e `::picker(select)` nos navegadores compatíveis, com fallback para a lista do sistema nos demais ([referência MDN](https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Forms/Customizable_select)). Verificados troca água/óleo, propriedades personalizadas, PVC, teclado e tema claro em 390 × 844, além da lista no tema escuro em desktop.
 
 ## Acessibilidade e contraste
 

@@ -5,7 +5,6 @@ import {
   Sun,
   Moon,
   PanelLeftClose,
-  Palette,
   Waves,
   Network,
   Gauge,
@@ -45,7 +44,6 @@ import { CommandPalette } from "./design-system/CommandPalette";
 import { FormulaBlock, equations } from "./design-system/FormulaBlock";
 import {
   TechnicalDiagram,
-  DesignCatalog,
   CaseDiagram,
 } from "./design-system/components";
 
@@ -53,6 +51,19 @@ const fmt = (n: number, digits = 3) =>
   new Intl.NumberFormat("pt-BR", { maximumFractionDigits: digits }).format(n);
 const precise = (n: number) =>
   Math.abs(n) > 0 && Math.abs(n) < 0.001 ? n.toExponential(5) : fmt(n, 6);
+const fluidPresets = [
+  { id: "water", label: "Água · 20 °C", ...water },
+  { id: "oil", label: "Óleo · exemplo didático", rho: 850, mu: 0.05 },
+];
+const materialPresets = [
+  { value: 0.0000015, label: "PVC · 0,0015 mm" },
+  { value: 0.000045, label: "Aço comercial · 0,045 mm" },
+  { value: 0.00015, label: "Aço galvanizado · 0,15 mm" },
+  { value: 0.00026, label: "Ferro fundido · 0,26 mm" },
+];
+// Ignore only floating-point noise from the displayed unit conversions.
+const matchesReference = (value: number, reference: number) =>
+  Math.abs(value - reference) <= Math.abs(reference) * 1e-10;
 const defaultPipe: Pipe = {
   diameter: 0.05,
   length: 80,
@@ -178,6 +189,9 @@ function PipeFields({
   onChange: (p: Pipe) => void;
 }) {
   const set = (k: keyof Pipe, n: number) => onChange({ ...pipe, [k]: n });
+  const material = materialPresets.find((preset) =>
+    matchesReference(pipe.roughness, preset.value),
+  );
   return (
     <>
       <div className="field-row">
@@ -197,16 +211,17 @@ function PipeFields({
       <label className="field">
         <span>Material de referência</span>
         <select
-          value=""
+          className="reference-select"
+          data-selected={!!material}
+          value={material?.value ?? ""}
           onChange={(e) => {
             if (e.target.value) set("roughness", Number(e.target.value));
           }}
         >
-          <option value="">Escolher rugosidade típica…</option>
-          <option value="0.0000015">PVC · 0,0015 mm</option>
-          <option value="0.000045">Aço comercial · 0,045 mm</option>
-          <option value="0.00015">Aço galvanizado · 0,15 mm</option>
-          <option value="0.00026">Ferro fundido · 0,26 mm</option>
+          <option value="" disabled>Rugosidade personalizada</option>
+          {materialPresets.map((preset) => (
+            <option key={preset.value} value={preset.value}>{preset.label}</option>
+          ))}
         </select>
       </label>
       <div className="field-row">
@@ -268,6 +283,9 @@ function App() {
     setNotice("");
   };
   const fluid = { rho: s.rho, mu: s.mu };
+  const fluidPreset = fluidPresets.find((preset) =>
+    matchesReference(s.rho, preset.rho) && matchesReference(s.mu, preset.mu),
+  );
   const pipe = useCalculation(
     "pipes",
     { q: s.q, pipe: s.pipe, fluid },
@@ -306,7 +324,6 @@ function App() {
     networks: "Redes de distribuição",
     equations: "Calculadoras de engenharia",
     cases: "Estudos de caso",
-    design: "Design System",
   };
   function save() {
     try {
@@ -358,6 +375,8 @@ function App() {
         <a
           className="brand"
           href="#"
+          aria-label="A3 Fluidos — início"
+          title="A3 Fluidos"
           onClick={(e) => {
             e.preventDefault();
             setTab("pipes");
@@ -387,27 +406,10 @@ function App() {
               }}
             >
               <i.icon size={19} />
-              {i.label}
+              <span>{i.label}</span>
             </button>
           ))}
-          {import.meta.env.DEV && (
-            <button
-              title="Design System"
-              aria-label="Design System"
-              onClick={() => {
-                setTab("design");
-                setMenu(false);
-              }}
-            >
-              <Palette size={19} />
-              <span>Design System</span>
-            </button>
-          )}
         </nav>
-        <div className="sidebar-footer">
-          Projeto A3
-          <small>Modelo didático · Unidades SI</small>
-        </div>
       </aside>
       <div className="main">
         <header className="topbar">
@@ -517,7 +519,6 @@ function App() {
             </div>
           )}
 
-          {tab === "design" && import.meta.env.DEV && <DesignCatalog />}
           {(tab === "pipes" || tab === "pumps") && (
             <div className="workspace-switch" aria-label="Área de trabalho">
               <button
@@ -542,18 +543,20 @@ function App() {
                 </div>
                 <div className="section-label">FLUIDO</div>
                 <label className="field">
-                  <span>Propriedades de referência</span>
+                  <span>Fluido de referência</span>
                   <select
-                    value=""
+                    className="reference-select"
+                    data-selected={!!fluidPreset}
+                    value={fluidPreset?.id ?? ""}
                     onChange={(e) => {
-                      if (e.target.value === "water") update(water);
-                      else if (e.target.value === "oil")
-                        update({ rho: 850, mu: 0.05 });
+                      const preset = fluidPresets.find((p) => p.id === e.target.value);
+                      if (preset) update({ rho: preset.rho, mu: preset.mu });
                     }}
                   >
-                    <option value="">Personalizado / selecionar…</option>
-                    <option value="water">Água · aproximadamente 20 °C</option>
-                    <option value="oil">Óleo · exemplo didático</option>
+                    <option value="" disabled>Fluido personalizado</option>
+                    {fluidPresets.map((preset) => (
+                      <option key={preset.id} value={preset.id}>{preset.label}</option>
+                    ))}
                   </select>
                 </label>
                 <div className="field-row">
@@ -622,6 +625,8 @@ function App() {
                       <label className="field">
                         <span>Associação</span>
                         <select
+                          className="reference-select"
+                          data-selected="true"
                           value={s.pumpMode}
                           onChange={(e) =>
                             update({
