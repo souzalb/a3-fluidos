@@ -43,9 +43,7 @@ Os campos exibem mm, L/s e porcentagem quando indicado; a biblioteca usa m, m³/
 
 ### Verificação responsiva
 
-Para o redesign atual, consulte a seção de validação em DESIGN_SYSTEM.md.
-
-Na versão anterior ao redesign Engineering Precision, as cinco telas foram verificadas no navegador em larguras de 320, 390, 430 e 768 px, sem transbordamento horizontal da página. Em celular, os campos usam fonte de 16 px e altura de 48 px; ações principais têm área de toque de pelo menos 44 px. A tabela de redes tem rolagem horizontal própria. O menu pode ser fechado pelo botão, ao selecionar uma tela, tocando fora ou pressionando Escape. Essa validação usa viewport de navegador; não substitui testes em aparelhos físicos iOS/Android.
+O design Modern Engineering usa temas claro e escuro, resultados ao lado do inspetor no desktop e alternância entre parâmetros e resultados em tablet/celular. A revisão de tubulações cobriu 1920 × 1080, 1440 × 900, 1366 × 768, 1024 × 768, 768 × 1024 e 390 × 844. Os cinco módulos e o catálogo também foram inspecionados em desktop. Consulte [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md) para escopo, capturas e limitações. A revisão em navegador não substitui testes em aparelhos físicos.
 
 Exemplo de uso independente:
 

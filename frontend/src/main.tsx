@@ -2,7 +2,10 @@ import React, { useState, useEffect } from "react";
 import { createRoot } from "react-dom/client";
 import {
   Droplets,
-  Sun, Moon, PanelLeftClose, Palette,
+  Sun,
+  Moon,
+  PanelLeftClose,
+  Palette,
   Waves,
   Network,
   Gauge,
@@ -30,11 +33,21 @@ import {
 } from "recharts";
 import { useCalculation } from "./lib/useCalculation";
 import { water } from "./lib/calculations";
-import type { Pipe, PipeResult, PumpResult, NetworkResult } from "./lib/calculations";
+import type {
+  Pipe,
+  PipeResult,
+  PumpResult,
+  NetworkResult,
+} from "./lib/calculations";
 import { calculators } from "./calculators";
 import "./design-system/workspace.css";
+import { CommandPalette } from "./design-system/CommandPalette";
 import { FormulaBlock, equations } from "./design-system/FormulaBlock";
-import { TechnicalDiagram, DesignCatalog } from "./design-system/components";
+import {
+  TechnicalDiagram,
+  DesignCatalog,
+  CaseDiagram,
+} from "./design-system/components";
 
 const fmt = (n: number, digits = 3) =>
   new Intl.NumberFormat("pt-BR", { maximumFractionDigits: digits }).format(n);
@@ -114,7 +127,9 @@ function Field({
       </span>
       <div>
         <input
-          aria-invalid={!Number.isFinite(value) || (min !== undefined && value < min)}
+          aria-invalid={
+            !Number.isFinite(value) || (min !== undefined && value < min)
+          }
           type="number"
           inputMode="decimal"
           step="any"
@@ -212,10 +227,30 @@ function PipeFields({
   );
 }
 function App() {
-  const [theme,setTheme] = useState(() => { try { return localStorage.getItem('a3-theme') || 'light'; } catch { return 'light'; } });
-  const [compact,setCompact] = useState(false);
-  const [view,setView] = useState('parameters');
-  useEffect(() => { document.documentElement.dataset.theme=theme; try { localStorage.setItem('a3-theme',theme); } catch {} },[theme]);
+  const [theme, setTheme] = useState(() => {
+    try {
+      return localStorage.getItem("a3-modern-theme") || "dark";
+    } catch {
+      return "dark";
+    }
+  });
+  const [compact, setCompact] = useState(false);
+  const [view, setView] = useState("parameters");
+  const [stackedWorkspace, setStackedWorkspace] = useState(
+    () => window.matchMedia("(max-width: 1000px)").matches,
+  );
+  useEffect(() => {
+    const query = window.matchMedia("(max-width: 1000px)");
+    const sync = () => setStackedWorkspace(query.matches);
+    query.addEventListener("change", sync);
+    return () => query.removeEventListener("change", sync);
+  }, []);
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    try {
+      localStorage.setItem("a3-modern-theme", theme);
+    } catch {}
+  }, [theme]);
   const [s, setS] = useState<State>(initial),
     [tab, setTab] = useState("pipes"),
     [notice, setNotice] = useState(""),
@@ -309,7 +344,9 @@ function App() {
   const r = pipe.result;
   return (
     <div className={compact ? "app compact" : "app"}>
-      <a className="skip-link" href="#workspace">Ir para o conteúdo</a>
+      <a className="skip-link" href="#workspace">
+        Ir para o conteúdo
+      </a>
       {menu && (
         <button
           className="menu-backdrop"
@@ -353,7 +390,19 @@ function App() {
               {i.label}
             </button>
           ))}
-          {import.meta.env.DEV && <button title="Design System" aria-label="Design System" onClick={()=>{setTab('design');setMenu(false)}}><Palette size={19}/><span>Design System</span></button>}
+          {import.meta.env.DEV && (
+            <button
+              title="Design System"
+              aria-label="Design System"
+              onClick={() => {
+                setTab("design");
+                setMenu(false);
+              }}
+            >
+              <Palette size={19} />
+              <span>Design System</span>
+            </button>
+          )}
         </nav>
         <div className="sidebar-footer">
           Projeto A3
@@ -372,9 +421,50 @@ function App() {
             <Menu />
           </button>
           <span className="topbar-label">Laboratório de hidráulica</span>
-          <span className="academic">Unidades SI</span>
-          <button className="collapse-button" aria-label={compact?'Expandir navegação':'Recolher navegação'} onClick={()=>setCompact(!compact)}><PanelLeftClose size={18}/></button>
-          <button className="theme-button" aria-label={theme==='light'?'Ativar tema escuro':'Ativar tema claro'} onClick={()=>setTheme(theme==='light'?'dark':'light')}>{theme==='light'?<Moon size={18}/>:<Sun size={18}/>}<span>{theme==='light'?'Escuro':'Claro'}</span></button>
+          <CommandPalette
+            actions={[
+              ...items.map((i) => ({
+                label: i.label,
+                run: () => {
+                  setTab(i.id);
+                  setMenu(false);
+                  setNotice("");
+                },
+              })),
+              { label: "Salvar cenário", run: save },
+              {
+                label: "Exportar resultados",
+                run: download,
+                disabled:
+                  !["pipes", "pumps", "networks"].includes(tab) ||
+                  !!active.error ||
+                  !active.result,
+              },
+              {
+                label:
+                  theme === "dark" ? "Ativar tema claro" : "Ativar tema escuro",
+                run: () => setTheme(theme === "dark" ? "light" : "dark"),
+              },
+            ]}
+          />
+          <span className="academic">SI</span>
+          <button
+            className="collapse-button"
+            aria-label={compact ? "Expandir navegação" : "Recolher navegação"}
+            onClick={() => setCompact(!compact)}
+          >
+            <PanelLeftClose size={18} />
+          </button>
+          <button
+            className="theme-button"
+            aria-label={
+              theme === "light" ? "Ativar tema escuro" : "Ativar tema claro"
+            }
+            onClick={() => setTheme(theme === "light" ? "dark" : "light")}
+          >
+            {theme === "light" ? <Moon size={18} /> : <Sun size={18} />}
+            <span>{theme === "light" ? "Escuro" : "Claro"}</span>
+          </button>
         </header>
         <main id="workspace" data-view={view}>
           <div className="page-head">
@@ -427,8 +517,23 @@ function App() {
             </div>
           )}
 
-          {tab === 'design' && import.meta.env.DEV && <DesignCatalog/>}
-          {(tab === 'pipes' || tab === 'pumps') && <div className="workspace-switch" aria-label="Área de trabalho"><button aria-pressed={view==='parameters'} onClick={()=>setView('parameters')}>Parâmetros</button><button aria-pressed={view==='results'} onClick={()=>setView('results')}>Modelo e resultados</button></div>}
+          {tab === "design" && import.meta.env.DEV && <DesignCatalog />}
+          {(tab === "pipes" || tab === "pumps") && (
+            <div className="workspace-switch" aria-label="Área de trabalho">
+              <button
+                aria-pressed={view === "parameters"}
+                onClick={() => setView("parameters")}
+              >
+                Parâmetros
+              </button>
+              <button
+                aria-pressed={view === "results"}
+                onClick={() => setView("results")}
+              >
+                Modelo e resultados
+              </button>
+            </div>
+          )}
           {(tab === "pipes" || tab === "pumps") && (
             <div className="sim-grid">
               <section className="panel inputs">
@@ -536,170 +641,194 @@ function App() {
                   típicas são editáveis; confirme as condições da tubulação.
                 </p>
               </section>
-              <div className="results">
-                {tab === "pipes" ? (
-                  <>
-                    {pipe.error && <ErrorBox message={pipe.error} />}{" "}
-                    {r && (
-                      <>
-                        <div className="metrics">
-                          <Metric
-                            label="Perda de carga total"
-                            value={fmt(r.total)}
-                            unit="m"
-                            accent
-                          />
-                          <Metric
-                            label="Queda de pressão"
-                            value={fmt(r.pressure / 1000)}
-                            unit="kPa"
-                          />
-                          <Metric
-                            label="Velocidade média"
-                            value={fmt(r.velocity)}
-                            unit="m/s"
-                          />
-                        </div>
-                        <section className="panel">
-                          <div className="panel-heading">
-                            <div>
-                              <h2>Perda de carga ao longo do tubo</h2>
-                            </div>
-                            <span className="pill">{r.regime}</span>
+              {(!stackedWorkspace || view === "results") && (
+                <div className="results">
+                  {tab === "pipes" ? (
+                    <>
+                      {pipe.error && <ErrorBox message={pipe.error} />}{" "}
+                      {r && (
+                        <>
+                          <div className="metrics">
+                            <Metric
+                              label="Perda de carga total"
+                              value={fmt(r.total)}
+                              unit="m"
+                              accent
+                            />
+                            <Metric
+                              label="Queda de pressão"
+                              value={fmt(r.pressure / 1000)}
+                              unit="kPa"
+                            />
+                            <Metric
+                              label="Velocidade média"
+                              value={fmt(r.velocity)}
+                              unit="m/s"
+                            />
                           </div>
-                          <TechnicalDiagram length={s.pipe.length} diameter={s.pipe.diameter*1000} q={s.q*1000} loss={Number(r.total.toFixed(3))}/>
-                          <div className="chart">
-                            <ResponsiveContainer width="100%" height="100%">
-                              <AreaChart
-                                data={r.lossCurve}
-                                margin={{
-                                  left: 8,
-                                  right: 25,
-                                  top: 15,
-                                  bottom: 20,
-                                }}
-                              >
-
-                                <CartesianGrid
-                                  strokeDasharray="3 5"
-                                  vertical={false}
-                                />
-                                <XAxis
-                                  dataKey="x"
-                                  type="number"
-                                  tickCount={5}
-                                  domain={[0, s.pipe.length]}
-                                  tickFormatter={(v) => fmt(v, 1)}
-                                  label={{
-                                    value: "Comprimento (m)",
-                                    position: "bottom",
-                                    offset: 0,
-                                  }}
-                                />
-                                <YAxis
-                                  tickFormatter={(v) => fmt(v, 1)}
-                                  label={{
-                                    value: "hf (m)",
-                                    angle: -90,
-                                    position: "insideLeft",
-                                  }}
-                                />
-                                <Tooltip
-                                  formatter={(v) => [
-                                    fmt(Number(v)) + " m",
-                                    "Perda distribuída",
-                                  ]}
-                                  labelFormatter={(v) =>
-                                    `${fmt(Number(v))} m de tubulação`
-                                  }
-                                />
-                                <Area
-                                  type="linear"
-                                  dataKey="h"
-                                  stroke="var(--chart-b)"
-                                  strokeWidth={3}
-                                  fill="var(--chart-fill)"
-                                  isAnimationActive={false}
-                                />
-                              </AreaChart>
-                            </ResponsiveContainer>
-                          </div>
-                          <div className="chart-foot">
-                            <span>
-                              <i /> Perda distribuída
-                            </span>
-                            <small>
-                              Perdas localizadas contabilizadas separadamente:{" "}
-                              {fmt(r.local)} m
-                            </small>
-                          </div>
-                        </section>
-                        <section className="panel">
-                          <div className="panel-heading">
-                            <h2>Memória de cálculo</h2>
-                            <span className="subtle">Darcy–Weisbach</span>
-                          </div>
-                          <div className="detail-grid">
-                            {[
-                              ["Número de Reynolds", fmt(r.reynolds, 0)],
-                              ["Fator de atrito de Darcy", fmt(r.friction, 6)],
-                              ["Perda distribuída", fmt(r.distributed) + " m"],
-                              ["Perda localizada", fmt(r.local) + " m"],
-                              ["Área interna", precise(r.area) + " m²"],
-                              ["Cisalhamento na parede", fmt(r.shear) + " Pa"],
-                            ].map(([a, b]) => (
-                              <div key={a}>
-                                <span>{a}</span>
-                                <strong>{b}</strong>
-                              </div>
-                            ))}
-                          </div>
-                          {r.warning && <ErrorBox message={r.warning} />}
-                          <div className="formula-strip">
-                            hL = f · (L/D) · V²/(2g) + ΣK · V²/(2g)
-                          </div>
-                        </section>
-                        {r.reynolds > 0 && r.reynolds < 2300 && (
                           <section className="panel">
                             <div className="panel-heading">
-                              <h2>Perfil laminar de velocidade</h2>
+                              <div>
+                                <h2>Perda de carga ao longo do tubo</h2>
+                              </div>
+                              <span className="pill">{r.regime}</span>
                             </div>
-                            <div className="chart small">
+                            <TechnicalDiagram
+                              length={s.pipe.length}
+                              diameter={s.pipe.diameter * 1000}
+                              q={s.q * 1000}
+                              loss={Number(r.total.toFixed(3))}
+                            />
+                            <div className="chart">
                               <ResponsiveContainer width="100%" height="100%">
-                                <LineChart data={r.profile}>
-                                  <CartesianGrid strokeDasharray="3 5" />
+                                <AreaChart
+                                  data={r.lossCurve}
+                                  margin={{
+                                    left: 8,
+                                    right: 25,
+                                    top: 15,
+                                    bottom: 20,
+                                  }}
+                                >
+                                  <CartesianGrid
+                                    strokeDasharray="3 5"
+                                    vertical={false}
+                                  />
                                   <XAxis
-                                    dataKey="r"
+                                    stroke="var(--secondary)"
+                                    tickLine={false}
+                                    dataKey="x"
+                                    type="number"
+                                    tickCount={5}
+                                    domain={[0, s.pipe.length]}
                                     tickFormatter={(v) => fmt(v, 1)}
                                     label={{
-                                      value: "Raio (mm)",
-                                      position: "insideBottom",
-                                      offset: -5,
+                                      value: "Comprimento (m)",
+                                      position: "bottom",
+                                      offset: 0,
                                     }}
                                   />
-                                  <YAxis />
-                                  <Tooltip />
-                                  <Line
-                                    dataKey="u"
-                                    name="Velocidade (m/s)"
-                                    stroke="var(--chart-b)"
-                                    dot={false}
+                                  <YAxis
+                                    stroke="var(--secondary)"
+                                    tickLine={false}
+                                    tickFormatter={(v) => fmt(v, 1)}
+                                    label={{
+                                      value: "hf (m)",
+                                      angle: -90,
+                                      position: "insideLeft",
+                                    }}
                                   />
-                                </LineChart>
+                                  <Tooltip
+                                    formatter={(v) => [
+                                      fmt(Number(v)) + " m",
+                                      "Perda distribuída",
+                                    ]}
+                                    labelFormatter={(v) =>
+                                      `${fmt(Number(v))} m de tubulação`
+                                    }
+                                  />
+                                  <Area
+                                    type="linear"
+                                    dataKey="h"
+                                    stroke="var(--chart-b)"
+                                    strokeWidth={3}
+                                    fill="var(--chart-fill)"
+                                    isAnimationActive={false}
+                                  />
+                                </AreaChart>
                               </ResponsiveContainer>
                             </div>
+                            <div className="chart-foot">
+                              <span>
+                                <i /> Perda distribuída
+                              </span>
+                              <small>
+                                Perdas localizadas contabilizadas separadamente:{" "}
+                                {fmt(r.local)} m
+                              </small>
+                            </div>
                           </section>
-                        )}
-                      </>
-                    )}
-                  </>
-                ) : (
-                  <>
-                    {pump.error && <ErrorBox message={pump.error} />}{" "}
-                    {pump.result && <PumpResults result={pump.result} />}
-                  </>
-                )}
-              </div>
+                          <section className="panel">
+                            <div className="panel-heading">
+                              <h2>Memória de cálculo</h2>
+                              <span className="subtle">Darcy–Weisbach</span>
+                            </div>
+                            <div className="detail-grid">
+                              {[
+                                ["Número de Reynolds", fmt(r.reynolds, 0)],
+                                [
+                                  "Fator de atrito de Darcy",
+                                  fmt(r.friction, 6),
+                                ],
+                                [
+                                  "Perda distribuída",
+                                  fmt(r.distributed) + " m",
+                                ],
+                                ["Perda localizada", fmt(r.local) + " m"],
+                                ["Área interna", precise(r.area) + " m²"],
+                                [
+                                  "Cisalhamento na parede",
+                                  fmt(r.shear) + " Pa",
+                                ],
+                              ].map(([a, b]) => (
+                                <div key={a}>
+                                  <span>{a}</span>
+                                  <strong>{b}</strong>
+                                </div>
+                              ))}
+                            </div>
+                            {r.warning && <ErrorBox message={r.warning} />}
+                            <div className="formula-strip">
+                              hL = f · (L/D) · V²/(2g) + ΣK · V²/(2g)
+                            </div>
+                          </section>
+                          {r.reynolds > 0 && r.reynolds < 2300 && (
+                            <section className="panel">
+                              <div className="panel-heading">
+                                <h2>Perfil laminar de velocidade</h2>
+                              </div>
+                              <div className="chart small">
+                                <ResponsiveContainer width="100%" height="100%">
+                                  <LineChart data={r.profile}>
+                                    <CartesianGrid strokeDasharray="3 5" />
+                                    <XAxis
+                                      stroke="var(--secondary)"
+                                      tickLine={false}
+                                      dataKey="r"
+                                      tickFormatter={(v) => fmt(v, 1)}
+                                      label={{
+                                        value: "Raio (mm)",
+                                        position: "insideBottom",
+                                        offset: -5,
+                                      }}
+                                    />
+                                    <YAxis
+                                      stroke="var(--secondary)"
+                                      tickLine={false}
+                                    />
+                                    <Tooltip />
+                                    <Line
+                                      dataKey="u"
+                                      name="Velocidade (m/s)"
+                                      stroke="var(--chart-b)"
+                                      dot={false}
+                                    />
+                                  </LineChart>
+                                </ResponsiveContainer>
+                              </div>
+                            </section>
+                          )}
+                        </>
+                      )}
+                    </>
+                  ) : (
+                    <>
+                      {pump.error && <ErrorBox message={pump.error} />}{" "}
+                      {pump.result && <PumpResults result={pump.result} />}
+                    </>
+                  )}
+                </div>
+              )}
             </div>
           )}
           {tab === "networks" && (
@@ -901,12 +1030,10 @@ function App() {
                     setTab(c.module);
                   }}
                 >
-                  <FlaskConical size={28} />
+                  <CaseDiagram module={c.module} />
                   <h2>{c.title}</h2>
                   <p>{c.desc}</p>
-                  <span className="case-link">
-                    Abrir estudo
-                  </span>
+                  <span className="case-link">Abrir estudo</span>
                 </button>
               ))}
               <div className="panel case-note">
@@ -976,6 +1103,8 @@ function PumpResults({ result: r }: { result: PumpResult }) {
             >
               <CartesianGrid strokeDasharray="3 5" vertical={false} />
               <XAxis
+                stroke="var(--secondary)"
+                tickLine={false}
                 dataKey="q"
                 type="number"
                 domain={[0, r.maxQ]}
@@ -983,6 +1112,8 @@ function PumpResults({ result: r }: { result: PumpResult }) {
                 label={{ value: "Vazão (m³/h)", position: "bottom", offset: 0 }}
               />
               <YAxis
+                stroke="var(--secondary)"
+                tickLine={false}
                 tickFormatter={(v) => fmt(v, 1)}
                 label={{
                   value: "Altura (m)",
@@ -1026,10 +1157,10 @@ function PumpResults({ result: r }: { result: PumpResult }) {
         </div>
         <div className="chart-foot">
           <span>
-            <i style={{ background: "var(--chart-a)" }} /> Bomba
+            <i style={{ borderColor: "var(--chart-a)" }} /> Bomba
           </span>
           <span>
-            <i /> Sistema
+            <i style={{ borderStyle: "dashed" }} /> Sistema
           </span>
           <span>
             ● Operação: {fmt(r.q * 3600)} m³/h · {fmt(r.h)} m
@@ -1099,7 +1230,7 @@ function Calculators() {
         <div className="panel-heading">
           <h2>{c.title}</h2>
         </div>
-        <FormulaBlock tex={equations[index]}/>
+        <FormulaBlock tex={equations[index]} />
         <p>{c.note}</p>
         <div className="calculator-fields">
           {c.fields.map((f, i) => (
@@ -1121,7 +1252,6 @@ function Calculators() {
         {r.error && (
           <>
             <ErrorBox message={r.error} />
-
           </>
         )}{" "}
         {r.result && (
